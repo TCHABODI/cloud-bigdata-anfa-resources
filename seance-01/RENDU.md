@@ -1,6 +1,6 @@
 # Rendu Séance 1
 
-**Nom et prénom :** [À compléter — votre nom complet]
+**Nom et prénom :** TCHABODI Sadikou
 **Identifiant GitHub :** TCHABODI
 
 ## Résumé de la séance
@@ -24,8 +24,7 @@ Cette séance avait pour objectif de poser la première brique technique du proj
 10. Rédaction du `docker-compose.yml` (aperçu de l'Infrastructure as Code, étudié en détail en séance 2).
 
 ## Capture d'écran
-
-![alt text](image.png)
+![bucket-anfa-raw.png](captures/bucket-anfa-raw.png)
 
 La capture montre le bucket `anfa-raw`, le préfixe `referentiel/` et les 4 fichiers CSV uploadés par le script Python.
 
