@@ -1,0 +1,3 @@
+# terraform.tfvars.example -- modele de configuration (non sensible, versionne)
+# Copier ce fichier vers terraform.tfvars et remplir avec vos valeurs reelles.
+minio_root_password = "REMPLIR_AVEC_VOTRE_MOT_DE_PASSE"
