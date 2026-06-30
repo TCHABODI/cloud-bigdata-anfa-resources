@@ -35,7 +35,7 @@ Terraform installe et configure en version 1.15.7. Infrastructure Docker complet
 ### Exercice 1 - QCM conceptuel
 
 **1.1 - Reponse : B**
-L'IaC automatise le deploiement mais ne remplace pas la comprehension de l'infrastructure sous-jacente. Il faut toujours savoir ce qu'on decrit pour ecrire un code correct et securise.
+L'IaC automatise le deploiement mais ne remplace pas la comprehension de l'infrastructure sous-jacente. Il faut toujours savoir ce qu'on decrit pour ecrire un code correct et securisé.
 
 **1.2 - Reponse : B**
 Le declaratif (Terraform) decrit ce qu'on veut obtenir ; l'imperatif (un script shell) decrit comment y arriver etape par etape.
