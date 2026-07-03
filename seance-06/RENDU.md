@@ -1,8 +1,8 @@
 # Rendu : Séance 6
 
-**Nom et prénom :** Denis AKPAGNONITE
-**Identifiant GitHub :** <votre-username>
-**Date de soumission :** <JJ/MM/AAAA>
+**Nom et prénom :** TCHABODI Sadikou
+**Identifiant GitHub :** TCHABODI
+**Date de soumission :** 03/07/2026
 
 ## Résumé de la séance
 
@@ -36,11 +36,23 @@ propagation d'échec ont été observés via un bug volontaire.
 ### Démonstration du retry : tâche en échec et propagation
 ![Retry et échec](captures/retry-failed.png)
 
+### Récupération après correction du bug
+![Récupération](captures/recovery.png)
+
 ## Réflexion personnelle
 
-<3-5 lignes : qu'apporte Airflow par rapport à un cron simple ?
-Dans quel cas l'utiliser sur un vrai projet ?>
+Airflow apporte une observabilité et un contrôle que le cron ne peut pas offrir :
+chaque tâche est tracée, les échecs sont visibles dans l'UI, et les retries
+sont configurables sans modifier le système. La dépendance entre tâches est
+explicite (DAG), ce qui rend le pipeline facile à comprendre et à déboguer.
+Sur un vrai projet, Airflow s'impose dès que le pipeline dépasse deux étapes,
+implique des sources de données externes, ou nécessite une reprise sur erreur
+sans intervention manuelle.
 
 ## Difficultés rencontrées
 
-<Aucune | Décrivez brièvement.>
+L'image `postgres:18-alpine` provoquait un crash au démarrage (incompatibilité
+du répertoire de données avec le volume existant) ; remplacée par `postgres:16-alpine`.
+La soumission Spark depuis Airflow a nécessité de monter le socket Docker et
+d'utiliser le SDK Python pour exécuter `spark-submit` dans le conteneur Spark
+Master, évitant d'installer Java dans l'image Airflow.

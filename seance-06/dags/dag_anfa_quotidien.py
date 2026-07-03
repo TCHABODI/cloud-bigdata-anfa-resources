@@ -49,7 +49,7 @@ def analyser_heures_pointe():
 
 
 def verifier_resultats():
-    """Tâche 3 : vérifie que les Parquet sont bien dans MinIO. Échoue si vide."""
+    """Vérifie que les résultats Spark sont bien déposés dans MinIO."""
     s3 = boto3.client(
         "s3",
         endpoint_url=os.environ["MINIO_ENDPOINT"],
