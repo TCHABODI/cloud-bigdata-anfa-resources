@@ -17,19 +17,6 @@ Cluster Spark standalone deploye via Docker Compose avec 1 master et 2 workers. 
 5. Generation de 79 368 trajets simules sur 30 jours avec distribution realiste des heures de pointe.
 6. Job heures_de_pointe.py : agregation par ligne et heure, ecriture en Parquet partitionne par ligne_id.
 
-## Captures d'ecran
-
-### Dashboard Spark Master avec 2 workers
-![Spark Master Dashboard](captures/spark-master-dashboard.png)
-
-### Application Spark executee avec succes
-![Application terminee](captures/spark-app-completed.png)
-
-### Top 10 des heures les plus chargees
-![Top 10 heures de pointe](captures/top10-heures-pointe.png)
-
-### Bucket anfa-processed avec heures_de_pointe partitionne
-![MinIO heures_de_pointe](captures/minio-heures-pointe.png)
 
 ## Reflexion : local vs cluster
 
@@ -40,10 +27,6 @@ Mode local (local[*]) : plus rapide sur de petits jeux de donnees, pas de coordi
 Mode cluster : avantageux a partir de volumes importants (plusieurs dizaines de millions de lignes) ou quand les donnees depassent la RAM d'une seule machine. Dans ce cas, la distribution sur plusieurs workers devient indispensable.
 
 Pour Anfa : le mode cluster serait justifie lors du traitement des logs GPS en temps reel ou de l'historique complet sur plusieurs annees. Pour l'analyse du referentiel statique, le mode local suffit largement.
-
-## Bonus Spark sur Kubernetes
-
-Realise : non.
 
 ## Reponses aux exercices d'application
 
