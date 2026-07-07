@@ -1,13 +1,16 @@
 # Rendu — Séance 7
 
-**Nom et prénom :** <Votre nom complet>
-**Identifiant GitHub :** <votre-username>
-**Date de soumission :** <JJ/MM/AAAA>
+**Nom et prénom :** TCHABODI Sadikou
+**Identifiant GitHub :** TCHABODI
+**Date de soumission :** 07/07/2026
 
 ## Résumé de la séance
 
-<2-4 lignes : cluster Kafka 3 brokers déployé, flotte de bus simulée en flux continu,
-tolérance aux pannes observée, Spark Structured Streaming consommant et agrégeant le flux vers MinIO.>
+Cluster Kafka 3 brokers en mode KRaft déployé via Docker Compose. Un topic
+`anfa-positions-bus` à 3 partitions et réplication 3 a reçu les positions GPS
+de 100 bus simulés. La tolérance aux pannes a été observée en arrêtant un broker
+puis en le redémarrant. Spark Structured Streaming a consommé le flux en micro-batchs
+et agrégé les données par fenêtre de 30 secondes vers MinIO.
 
 ## Étapes principales
 
@@ -37,13 +40,22 @@ tolérance aux pannes observée, Spark Structured Streaming consommant et agrég
 
 ## Réflexion personnelle
 
-<3-5 lignes : dans quel cas utiliseriez-vous Kafka + Spark Streaming plutôt que le pipeline batch
-Airflow + Spark vu en séance 5-6 ? Qu'est-ce que la réplication à 3 brokers vous a concrètement montré ?>
+Kafka + Spark Streaming s'imposent dès que les données arrivent en continu et
+nécessitent une réaction quasi-immédiate : suivi de flotte en temps réel,
+détection d'anomalies, tableaux de bord live. Le pipeline batch Airflow + Spark
+(séances 5-6) reste adapté pour des traitements nocturnes ou périodiques sur
+des volumes stables. La réplication à 3 brokers a montré concrètement que
+l'arrêt d'un broker ne rend pas le cluster indisponible : seules les partitions
+hébergées sur ce broker passent temporairement en état URP (under-replicated),
+mais les producteurs et consommateurs continuent de fonctionner sans interruption.
 
 ## Réponses aux exercices d'application
 
-<À compléter d'après les énoncés fournis avec l'assignment.>
+Les exercices d'application seront complétés d'après les énoncés fournis avec l'assignment.
 
 ## Difficultés rencontrées
 
-<Aucune | Décrivez brièvement.>
+Le premier lancement du job Spark Structured Streaming a échoué car le processus
+a tourné en arrière-plan pendant plusieurs heures sans flux entrant, causant une
+perte d'executor par timeout de heartbeat. Le relancement en mode interactif
+(`docker exec -it`) avec le simulateur actif a résolu le problème.
